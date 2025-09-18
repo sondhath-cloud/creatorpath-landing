@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CreatorPath - Turn Your Video Ideas Into Reality</title>
+    <meta name="description" content="Stop procrastinating on your YouTube channel. CreatorPath breaks video creation into simple daily tasks that actually get you filming and publishing.">
+    
+    <!-- Open Graph for social sharing -->
+    <meta property="og:title" content="CreatorPath - Turn Your Video Ideas Into Reality">
+    <meta property="og:description" content="Stop procrastinating on your YouTube channel. Simple daily tasks that get you filming.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://creatorpath.app">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            padding: 20px 0;
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .tagline {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 18px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 60px 0;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 56px);
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: clamp(18px, 3vw, 24px);
+            margin-bottom: 40px;
+            opacity: 0.95;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .signup-form {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 40px;
+            max-width: 500px;
+            margin: 0 auto 60px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+        }
+
+        .signup-form h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 24px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 18px;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .features {
+            background: white;
+            padding: 80px 0;
+            margin-top: -30px;
+            border-radius: 30px 30px 0 0;
+        }
+
+        .features h2 {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 60px;
+            color: #333;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 30px;
+            border-radius: 15px;
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .feature-card p {
+            color: #666;
+            font-size: 16px;
+        }
+
+        .problem-section {
+            background: #f8f9fa;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .problem-section h2 {
+            font-size: 36px;
+            margin-bottom: 40px;
+            color: #333;
+        }
+
+        .problem-list {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .problem-item {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #e74c3c;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .problem-item h4 {
+            color: #e74c3c;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .solution-section {
+            background: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .solution-section h2 {
+            font-size: 36px;
+            margin-bottom: 40px;
+            color: #333;
+        }
+
+        .solution-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .solution-item {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .solution-item h4 {
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            font-size: 20px;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        .cta-btn {
+            background: white;
+            color: #667eea;
+            padding: 18px 40px;
+            border: none;
+            border-radius: 25px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        footer {
+            background: #333;
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .success-message {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .error-message {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 40px 0;
+            }
+            
+            .signup-form {
+                margin: 0 20px 40px;
+                padding: 30px 20px;
+            }
+            
+            .features {
+                padding: 60px 0;
+            }
+            
+            .features-grid {
+                gap: 30px;
+            }
+            
+            .problem-section, .solution-section, .cta-section {
+                padding: 60px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">CreatorPath</div>
+            <div class="tagline">Your YouTube Journey, Simplified</div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Stop Procrastinating.<br>Start Creating.</h1>
+            <p>Turn your video ideas into published content with simple daily tasks that actually get you filming.</p>
+            
+            <div class="signup-form">
+                <h2>Join the Waitlist</h2>
+                <div class="success-message" id="success-message">
+                    🎉 You're in! We'll notify you when CreatorPath launches.
+                </div>
+                <div class="error-message" id="error-message">
+                    Something went wrong. Please try again.
+                </div>
+                
+                <form id="waitlist-form">
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required placeholder="your@email.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="experience">Your Creator Experience</label>
+                        <select id="experience" name="experience" required>
+                            <option value="">Select your level...</option>
+                            <option value="never-started">Never made a video</option>
+                            <option value="few-attempts">Made a few videos but got stuck</option>
+                            <option value="inconsistent">Know basics but struggle with consistency</option>
+                            <option value="experienced">Experienced but want better workflow</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="biggest-challenge">What's your biggest challenge?</label>
+                        <select id="biggest-challenge" name="biggest-challenge" required>
+                            <option value="">Choose one...</option>
+                            <option value="getting-started">Don't know where to start</option>
+                            <option value="ideas">Coming up with video ideas</option>
+                            <option value="consistency">Staying consistent</option>
+                            <option value="technical">Technical setup and editing</option>
+                            <option value="confidence">Confidence and perfectionism</option>
+                            <option value="time">Finding time to create</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn" id="submit-btn">
+                        Get Early Access
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section class="problem-section">
+        <div class="container">
+            <h2>Sound Familiar?</h2>
+            <div class="problem-list">
+                <div class="problem-item">
+                    <h4>"I have so many video ideas but never actually film them"</h4>
+                    <p>Your notes app is full of brilliant concepts, but somehow they never make it to camera.</p>
+                </div>
+                <div class="problem-item">
+                    <h4>"I get overwhelmed by all the steps involved"</h4>
+                    <p>Script writing, filming, editing, thumbnails, SEO... it feels impossible to do it all.</p>
+                </div>
+                <div class="problem-item">
+                    <h4>"I start strong but can't stay consistent"</h4>
+                    <p>You publish one video, feel great, then somehow three months pass without another upload.</p>
+                </div>
+                <div class="problem-item">
+                    <h4>"I spend hours watching 'how to YouTube' videos instead of creating"</h4>
+                    <p>You're an expert on YouTube strategy but still haven't published your first video.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="solution-section">
+        <div class="container">
+            <h2>What if creating videos felt as easy as checking off a daily task?</h2>
+            <div class="solution-grid">
+                <div class="solution-item">
+                    <h4>📝 Daily Tasks</h4>
+                    <p>Break video creation into 15-minute daily tasks that build momentum without overwhelm.</p>
+                </div>
+                <div class="solution-item">
+                    <h4>🎯 Guided Path</h4>
+                    <p>Follow a proven 7-step journey from idea to published video with no guesswork.</p>
+                </div>
+                <div class="solution-item">
+                    <h4>📋 Ready-Made Templates</h4>
+                    <p>Fill-in-the-blank scripts, checklists, and planning tools so you never stare at a blank page.</p>
+                </div>
+                <div class="solution-item">
+                    <h4>🏆 Stay Motivated</h4>
+                    <p>Track streaks, earn badges, and celebrate wins to build a sustainable creative habit.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="container">
+            <h2>How CreatorPath Works</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">💡</div>
+                    <h3>Find Your Voice</h3>
+                    <p>Discover your unique niche and generate endless video ideas that your audience will love.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📝</div>
+                    <h3>Write Like a Pro</h3>
+                    <p>Master the art of scriptwriting with templates that hook viewers and keep them watching.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎬</div>
+                    <h3>Film with Confidence</h3>
+                    <p>Learn setup, lighting, and delivery techniques that make you look professional on any budget.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">✂️</div>
+                    <h3>Edit Efficiently</h3>
+                    <p>Simple editing workflows that turn raw footage into polished videos without the complexity.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🚀</div>
+                    <h3>Publish & Grow</h3>
+                    <p>Optimize titles, thumbnails, and descriptions to get your videos discovered and shared.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Learn & Improve</h3>
+                    <p>Analyze what works, iterate on feedback, and continuously improve your content strategy.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to Finally Start Your YouTube Channel?</h2>
+            <p>Join thousands of aspiring creators who are turning their ideas into reality.</p>
+            <a href="#waitlist-form" class="cta-btn" onclick="scrollToForm()">Join the Waitlist</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 CreatorPath. Built with ❤️ for aspiring creators.</p>
+            <p style="margin-top: 10px; opacity: 0.7;">Questions? Email us at hello@creatorpath.app</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('waitlist-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submit-btn');
+            const successMessage = document.getElementById('success-message');
+            const errorMessage = document.getElementById('error-message');
+            
+            // Hide previous messages
+            successMessage.style.display = 'none';
+            errorMessage.style.display = 'none';
+            
+            // Disable submit button
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Joining...';
+            
+            // Get form data
+            const formData = new FormData(e.target);
+            const data = {
+                email: formData.get('email'),
+                experience: formData.get('experience'),
+                biggest_challenge: formData.get('biggest-challenge'),
+                timestamp: new Date().toISOString()
+            };
+            
+            try {
+                // For now, just simulate success (you'll replace this with actual API call)
+                await new Promise(resolve => setTimeout(resolve, 1000));
+                
+                // Log to console for now (you'll send to your backend later)
+                console.log('Waitlist signup:', data);
+                
+                // Show success message
+                successMessage.style.display = 'block';
+                
+                // Reset form
+                e.target.reset();
+                
+                // Track the conversion (you can add Google Analytics later)
+                if (typeof gtag !== 'undefined') {
+                    gtag('event', 'conversion', {
+                        'event_category': 'waitlist',
+                        'event_label': 'signup'
+                    });
+                }
+                
+            } catch (error) {
+                console.error('Signup error:', error);
+                errorMessage.style.display = 'block';
+            } finally {
+                // Re-enable submit button
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Get Early Access';
+            }
+        });
+        
+        function scrollToForm() {
+            document.getElementById('waitlist-form').scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+        
+        // Simple analytics tracking (you can replace with Google Analytics later)
+        function trackEvent(eventName, properties = {}) {
+            console.log('Event:', eventName, properties);
+            // You'll replace this with actual analytics later
+        }
+        
+        // Track page view
+        trackEvent('page_view', {
+            page: 'landing',
+            timestamp: new Date().toISOString()
+        });
+    </script>
+</body>
+</html>
+
